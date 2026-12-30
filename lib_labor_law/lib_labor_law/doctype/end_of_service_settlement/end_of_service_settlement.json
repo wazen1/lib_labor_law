@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-30 09:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "relieving_date",
+  "last_salary",
+  "section_calc",
+  "unused_leave_days",
+  "unused_leave_amount",
+  "gratuity_amount",
+  "total_payable",
+  "notes"
+ ],
+ "fields": [
+  {"default": "LIB-EOS-.YYYY.-.####", "fieldname": "naming_series", "fieldtype": "Select", "label": "سلسلة الترقيم", "options": "LIB-EOS-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "in_list_view": 1, "label": "الموظف", "options": "Employee", "reqd": 1},
+  {"fetch_from": "employee.employee_name", "fieldname": "employee_name", "fieldtype": "Data", "label": "اسم الموظف", "read_only": 1},
+  {"fieldname": "relieving_date", "fieldtype": "Date", "in_list_view": 1, "label": "تاريخ انتهاء الخدمة", "reqd": 1},
+  {"fieldname": "last_salary", "fieldtype": "Currency", "label": "آخر مرتب", "reqd": 1},
+  {"fieldname": "section_calc", "fieldtype": "Section Break", "label": "الاحتساب وفق المادتين 32 و78"},
+  {"fieldname": "unused_leave_days", "fieldtype": "Float", "label": "أيام الإجازة غير المتمتع بها", "read_only": 1},
+  {"fieldname": "unused_leave_amount", "fieldtype": "Currency", "label": "مقابل الإجازة", "read_only": 1},
+  {"fieldname": "gratuity_amount", "fieldtype": "Currency", "label": "مكافأة نهاية الخدمة لغير الوطني", "read_only": 1},
+  {"fieldname": "total_payable", "fieldtype": "Currency", "in_list_view": 1, "label": "إجمالي المستحق", "read_only": 1},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "ملاحظات"}
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-30 09:30:00",
+ "modified_by": "Administrator",
+ "module": "Lib Labor Law",
+ "name": "End of Service Settlement",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "print": 1, "read": 1, "role": "HR User", "write": 1, "submit": 1},
+  {"cancel": 1, "create": 1, "delete": 1, "print": 1, "read": 1, "role": "HR Manager", "submit": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

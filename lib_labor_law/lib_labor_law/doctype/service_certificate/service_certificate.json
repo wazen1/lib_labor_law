@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-30 09:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "designation",
+  "date_of_joining",
+  "relieving_date",
+  "include_salary",
+  "last_salary",
+  "issued_on"
+ ],
+ "fields": [
+  {"default": "LIB-CERT-.YYYY.-.####", "fieldname": "naming_series", "fieldtype": "Select", "label": "سلسلة الترقيم", "options": "LIB-CERT-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "in_list_view": 1, "label": "الموظف", "options": "Employee", "reqd": 1},
+  {"fetch_from": "employee.employee_name", "fieldname": "employee_name", "fieldtype": "Data", "in_list_view": 1, "label": "اسم الموظف", "read_only": 1},
+  {"fetch_from": "employee.designation", "fieldname": "designation", "fieldtype": "Link", "label": "نوع العمل", "options": "Designation", "read_only": 1},
+  {"fetch_from": "employee.date_of_joining", "fieldname": "date_of_joining", "fieldtype": "Date", "label": "تاريخ مباشرة العمل", "read_only": 1},
+  {"fieldname": "relieving_date", "fieldtype": "Date", "label": "تاريخ انتهاء الخدمة", "reqd": 1},
+  {"default": "0", "fieldname": "include_salary", "fieldtype": "Check", "label": "إظهار المقابل المالي بناء على طلب الموظف"},
+  {"fieldname": "last_salary", "fieldtype": "Currency", "label": "آخر مقابل مالي"},
+  {"default": "Today", "fieldname": "issued_on", "fieldtype": "Date", "label": "تاريخ الإصدار"}
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-30 09:30:00",
+ "modified_by": "Administrator",
+ "module": "Lib Labor Law",
+ "name": "Service Certificate",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "print": 1, "read": 1, "role": "HR User", "write": 1, "submit": 1},
+  {"cancel": 1, "create": 1, "delete": 1, "print": 1, "read": 1, "role": "HR Manager", "submit": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

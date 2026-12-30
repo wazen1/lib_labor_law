@@ -1,0 +1,42 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-30 09:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "permission_date",
+  "minutes",
+  "childbirth_date",
+  "notes"
+ ],
+ "fields": [
+  {"default": "LIB-NRS-.YYYY.-.####", "fieldname": "naming_series", "fieldtype": "Select", "label": "سلسلة الترقيم", "options": "LIB-NRS-.YYYY.-.####", "reqd": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "in_list_view": 1, "label": "الموظفة", "options": "Employee", "reqd": 1},
+  {"fetch_from": "employee.employee_name", "fieldname": "employee_name", "fieldtype": "Data", "label": "اسم الموظفة", "read_only": 1},
+  {"default": "Today", "fieldname": "permission_date", "fieldtype": "Date", "in_list_view": 1, "label": "التاريخ", "reqd": 1},
+  {"default": "60", "fieldname": "minutes", "fieldtype": "Int", "in_list_view": 1, "label": "الدقائق", "reqd": 1},
+  {"fieldname": "childbirth_date", "fieldtype": "Date", "label": "تاريخ الوضع"},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "ملاحظات"}
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-30 09:30:00",
+ "modified_by": "Administrator",
+ "module": "Lib Labor Law",
+ "name": "Nursing Permission",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "read": 1, "role": "Employee", "write": 1, "if_owner": 1},
+  {"create": 1, "read": 1, "role": "HR User", "write": 1, "submit": 1},
+  {"cancel": 1, "create": 1, "delete": 1, "read": 1, "role": "HR Manager", "submit": 1, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

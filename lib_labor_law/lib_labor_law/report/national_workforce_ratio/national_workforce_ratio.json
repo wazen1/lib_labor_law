@@ -1,0 +1,19 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-12-30 09:30:00",
+ "disabled": 0,
+ "doctype": "Report",
+ "filters": [],
+ "is_standard": "Yes",
+ "modified": "2026-12-30 09:30:00",
+ "modified_by": "Administrator",
+ "module": "Lib Labor Law",
+ "name": "National Workforce Ratio",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Employee",
+ "report_name": "National Workforce Ratio",
+ "report_type": "Script Report",
+ "roles": [{"role": "HR User"}, {"role": "HR Manager"}, {"role": "System Manager"}]
+}
